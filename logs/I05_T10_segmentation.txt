@@ -1,0 +1,13 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # T10 - F-NET-2 : le pont d administration Docker n expose plus le PLC a Kali
+jihad-grfics@vm-grfics:~/grfics-blueteam$ PLCADM=$(docker inspect -f "{{(index .NetworkSettings.Networks \"grficsv3_a-grfics-admin\").IPAddress}}" plc)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo "PLC sur le reseau d administration 172.18.0.0/16 : $PLCADM"
+PLC sur le reseau d administration 172.18.0.0/16 : 172.18.0.7
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker exec kali bash -c "timeout 3 bash -c \"</dev/tcp/$PLCADM/502\" && echo PLC:502-OUVERT || echo PLC:502-BLOQUE-contournement-ferme"
+PLC:502-BLOQUE-contournement-ferme
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo "Via le routeur (192.168.95.2:502), bloque aussi sauf pour la HMI :"
+Via le routeur (192.168.95.2:502), bloque aussi sauf pour la HMI :
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker exec kali bash -c "timeout 3 bash -c \"</dev/tcp/192.168.95.2/502\" && echo ROUTE-OUVERT || echo ROUTE-BLOQUE"
+ROUTE-BLOQUE
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo "ICC du pont : $(docker network inspect grficsv3_a-grfics-admin --format \"{{index .Options \\"com.docker.network.bridge.enable_icc\\"}}\")"
+template parsing error: template: :1: unclosed action
+ICC du pont : 

@@ -1,0 +1,18 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ cat tests/logtest/phaseG_samples.json | cut -c95-240
+rt","src_ip":"192.168.90.6","src_port":40000,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","alert":{"action":"allowed","gid":1,"signature
+rt","src_ip":"192.168.90.6","src_port":40000,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","app_proto":"modbus","alert":{"action":"allowe
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker exec -i wazuh /var/ossec/bin/wazuh-logtest < tests/logtest/phaseG_samples.json 2>&1 | grep -E "Phase 3|	id: |	level: |	description: |signature_id|Alert to be"
+	full event: '{"timestamp":"2026-12-01T10:00:00.000000+0000","flow_id":1,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.6","src_port":40000,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","alert":{"action":"allowed","gid":1,"signature_id":1000001,"rev":1,"signature":"GRFICS G1 Modbus - connexion depuis une source non autorisee","category":"Potential Corporate Privacy Violation","severity":1}}'
+	alert.signature_id: '1000001'
+**Phase 3: Completed filtering (rules).
+	id: '100201'
+	level: '10'
+	description: 'OT/IDS G1: Modbus connection to 192.168.95.2 from unauthorized source 192.168.90.6 [ICS T0886]'
+**Alert to be generated.
+	full event: '{"timestamp":"2026-12-01T10:00:01.000000+0000","flow_id":1,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.6","src_port":40000,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","app_proto":"modbus","alert":{"action":"allowed","gid":1,"signature_id":1000002,"rev":1,"signature":"GRFICS G2 Modbus - ecriture depuis la DMZ","category":"Attempted Administrator Privilege Gain","severity":1}}'
+	alert.signature_id: '1000002'
+**Phase 3: Completed filtering (rules).
+	id: '100210'
+	level: '15'
+	description: 'OT/IDS CRITICAL: unauthorized host 192.168.90.6 wrote to PLC 192.168.95.2'
+**Alert to be generated.

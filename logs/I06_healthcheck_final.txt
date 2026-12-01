@@ -1,0 +1,9 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # Health check final apres phases F a I : les 2 FAIL (F-FW-1, F-NET-2) sont corriges
+jihad-grfics@vm-grfics:~/grfics-blueteam$ bash tests/grfics_healthcheck.sh 2>&1 | grep -E "FAIL|WARN|\[PASS\] (no catch-all|Kali|admin|custom)|SUMMARY|PASS="
+  [PASS] custom.rules present
+  [PASS] no catch-all ACCEPT in FORWARD
+  [PASS] Kali cannot reach PLC:502 via the router
+  [PASS] admin network does not expose PLC:502 to Kali
+  [WARN] baseline.pcap not captured yet (phase C)
+=== SUMMARY ===
+  PASS=50  WARN=1  FAIL=0

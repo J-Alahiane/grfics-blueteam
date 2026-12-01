@@ -1,0 +1,18 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # T1 - Agents Wazuh connectes (apres durcissement : l agent EWS passe par la regle 1514 du pare-feu)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker exec wazuh /var/ossec/bin/agent_control -l
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh (server), IP: 127.0.0.1, Active/Local
+   ID: 007, Name: scadalts, IP: any, Active
+   ID: 008, Name: EWS, IP: any, Active
+   ID: 009, Name: router, IP: any, Active
+
+List of agentless devices:
+
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker exec router iptables -L FORWARD -v -n | head -6
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+  905 61670 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+    3   264 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+    2   120 ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+    6   654 ACCEPT     6    --  *      *       192.168.95.0/24      192.168.90.20        tcp dpt:1514

@@ -1,0 +1,12 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # T7 - Inondation : 200 lectures FC3 en rafale (baseline HMI = 1,5 req/s, seuil G5 = 40 req en 2 s)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ tests/run_test.sh kali python3 /root/modbus_tests.py flood
+>>> [10:09:56] kali : python3 /root/modbus_tests.py flood
+    [10:09:56] connecte a 192.168.95.2:502, test 'flood'
+      200 requetes FC3 en 0.10 s (1972 req/s)
+>>> Suricata (routeur, fast.log) :
+      1     10:09:56  [1:1000005:1] GRFICS G5 Modbus - inondation de requetes (>20 req/s)  192.168.90.6:38506 -> 192.168.95.2:502
+      1     10:09:56  [1:1111012:1] SCADA_IDS: Modbus TCP - Incorrect Packet Length, Possible DOS Attack  192.168.90.6:38506 -> 192.168.95.2:502
+      1     10:09:56  [1:1111012:1] SCADA_IDS: Modbus TCP - Incorrect Packet Length, Possible DOS Attack  192.168.95.2:502 -> 192.168.90.6:38506
+    200     10:09:56  [1:2250008:2] SURICATA Modbus Data mismatch  192.168.95.2:502 -> 192.168.90.6:38506
+>>> Wazuh (manager, alerts.json, regles locales) :
+      1     10:09:58  regle 100205  niveau 12  OT/IDS G5: Modbus request flood from 192.168.90.6 to 192.168.95.2 [ICS T0814]

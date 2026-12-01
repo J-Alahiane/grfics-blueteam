@@ -1,0 +1,22 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # Chaine FORWARD du routeur apres la phase H (politique DROP effective, plus de "-j ACCEPT" inconditionnel)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker exec router iptables -S FORWARD
+-P FORWARD DROP
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -s 192.168.90.107/32 -d 192.168.95.2/32 -p tcp -m tcp --dport 502 -j ACCEPT
+-A FORWARD -s 192.168.95.0/24 -d 192.168.90.20/32 -p tcp -m tcp --dport 1514 -j ACCEPT
+-A FORWARD -s 192.168.95.0/24 -d 192.168.90.20/32 -p tcp -m tcp --dport 1515 -j ACCEPT
+-A FORWARD -s 192.168.95.0/24 -j LOGDROP
+-A FORWARD -s 192.168.95.0/24 -j ACCEPT
+-A FORWARD -j LOGDROP
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # Regles persistantes (volume router_config) :
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker exec router python3 -c "import json;[print(r[\"action\"].ljust(7),r[\"proto\"].ljust(4),r[\"src\"].ljust(16),\"->\",r[\"dst\"].ljust(14),(r[\"dport\"] or \"-\").ljust(5),r[\"comment\"]) for r in json.load(open(\"/etc/firewall/config.json\"))[\"rules\"]]"
+ACCEPT  tcp  192.168.90.107   -> 192.168.95.2   502   M1 - HMI -> PLC Modbus (seul flux de la baseline)
+ACCEPT  tcp  192.168.95.0/24  -> 192.168.90.20  1514  Agents Wazuh zone ICS (EWS) -> manager
+ACCEPT  tcp  192.168.95.0/24  -> 192.168.90.20  1515  Enrolement des agents Wazuh
+DROP    all  192.168.95.0/24  -> 0.0.0.0/0      -     F-FW-2 - neutralise le default-allow ICS code en dur (sortie Internet)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # DNS (F-NET-3) et pont d administration (F-NET-2) :
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker exec router grep -E "^(no-resolv|server=)" /etc/dnsmasq.conf
+no-resolv
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker network inspect grficsv3_a-grfics-admin --format "{{json .Options}}"
+{"com.docker.network.bridge.enable_icc":"false"}

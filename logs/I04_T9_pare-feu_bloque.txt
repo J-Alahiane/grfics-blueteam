@@ -1,0 +1,18 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # T9 - Tentative Modbus de Kali APRES durcissement : bloquee par le pare-feu ET journalisee dans Wazuh
+jihad-grfics@vm-grfics:~/grfics-blueteam$ w0=$(docker exec wazuh bash -c "wc -l < /var/ossec/logs/alerts/alerts.json")
+jihad-grfics@vm-grfics:~/grfics-blueteam$ tests/run_test.sh kali python3 /root/modbus_tests.py read
+>>> [10:35:59] kali : python3 /root/modbus_tests.py read
+    [10:36:02] ECHEC : connexion TCP a 192.168.95.2:502 impossible (bloquee)
+    Connection to (192.168.95.2, 502) failed: timed out
+>>> Suricata (routeur, fast.log) :
+      1     10:35:59  [1:1000001:1] GRFICS G1 Modbus - connexion depuis une source non autorisee  192.168.90.6:37112 -> 192.168.95.2:502
+>>> Wazuh (manager, alerts.json, regles locales) :
+      1     10:36:00  regle 100201  niveau 10  OT/IDS G1: Modbus connection to 192.168.95.2 from unauthorized source 192.168.90.6 [ICS T0886]
+      2     10:36:02  regle 100221  niveau 10  Firewall: blocked Modbus attempt from 192.168.90.6 to ICS device 192.168.95.2
+      1     10:36:04  regle 100221  niveau 10  Firewall: blocked Modbus attempt from 192.168.90.6 to ICS device 192.168.95.2
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo ">>> Journal des rejets du pare-feu (regles 1002xx) :"
+>>> Journal des rejets du pare-feu (regles 1002xx) :
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker exec wazuh bash -c "tail -n +$((w0+1)) /var/ossec/logs/alerts/alerts.json" | jq -r "select(.rule.id|test(\"^1002\")) | \"    \(.timestamp[11:19])  regle \(.rule.id)  niveau \(.rule.level)  \(.rule.description)\"" | sort -u
+    10:36:00  regle 100201  niveau 10  OT/IDS G1: Modbus connection to 192.168.95.2 from unauthorized source 192.168.90.6 [ICS T0886]
+    10:36:02  regle 100221  niveau 10  Firewall: blocked Modbus attempt from 192.168.90.6 to ICS device 192.168.95.2
+    10:36:04  regle 100221  niveau 10  Firewall: blocked Modbus attempt from 192.168.90.6 to ICS device 192.168.95.2

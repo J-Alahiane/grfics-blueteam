@@ -1,0 +1,17 @@
+Script started on 2026-12-01 09:50:04+00:00 [TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="86" LINES="27"]
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker ps --format "table {{.Names}}	{{.Image}}	{{.Status}}"
+NAMES        IMAGE                          STATUS
+router       grfics-router-ssh:local        Up 4 minutes (healthy)
+caldera      fortiphyd/grfics-caldera       Up 4 minutes (healthy)
+kali         fortiphyd/grfics-attacker      Up 4 minutes (healthy)
+wazuh        fortiphyd/grfics-wazuh         Up 17 minutes
+EWS          fortiphyd/grfics-workstation   Up 4 minutes (healthy)
+plc          fortiphyd/grfics-plc           Up 4 minutes (healthy)
+HMI          fortiphyd/grfics-scadalts      Up 4 minutes (healthy)
+simulation   fortiphyd/grfics-simulation    Up 4 minutes (healthy)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ git log --oneline | head -5
+e2ae05c Phase C deliverable: baseline profile
+2f51c53 100102 -> level 15 (Wazuh dashboard 'Critical')
+c00f1bd Fix: VM adapter Bridged -> NAT, home LAN no longer on ICS segment
+65fa7c9 Finding: ICS/DMZ macvlan on bridged ens33 exposes OT segment to home LAN
+2f50d2b Fix 100101/100102 false positive on sshd 'Accepted key' lines

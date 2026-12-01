@@ -1,0 +1,19 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # T8 - Balayage SYN des 100 ports les plus courants du PLC depuis Kali (reconnaissance)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ tests/run_test.sh kali nmap -sS -n -T4 --top-ports 100 192.168.95.2
+>>> [10:10:31] kali : nmap -sS -n -T4 --top-ports 100 192.168.95.2
+    Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-01 10:10 +0000
+    Nmap scan report for 192.168.95.2
+    Host is up (0.000019s latency).
+    Not shown: 99 closed tcp ports (reset)
+    PORT     STATE SERVICE
+    8080/tcp open  http-proxy
+    
+    Nmap done: 1 IP address (1 host up) scanned in 0.08 seconds
+>>> Suricata (routeur, fast.log) :
+      1     10:10:32  [1:1000007:1] GRFICS G7 Balayage de ports de la zone ICS  192.168.90.6:43751 -> 192.168.95.2:13
+      1     10:10:32  [1:1000007:1] GRFICS G7 Balayage de ports de la zone ICS  192.168.90.6:43751 -> 192.168.95.2:22
+      1     10:10:32  [1:1000007:1] GRFICS G7 Balayage de ports de la zone ICS  192.168.90.6:43751 -> 192.168.95.2:6001
+      1     10:10:32  [1:1000007:1] GRFICS G7 Balayage de ports de la zone ICS  192.168.90.6:43751 -> 192.168.95.2:7
+      1     10:10:32  [1:1000007:1] GRFICS G7 Balayage de ports de la zone ICS  192.168.90.6:43751 -> 192.168.95.2:8009
+>>> Wazuh (manager, alerts.json, regles locales) :
+      5     10:10:32  regle 100207  niveau 10  OT/IDS G7: port scan of the ICS zone from 192.168.90.6 [ICS T0846]

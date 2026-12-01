@@ -1,0 +1,12 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # T3 - Connexion administrateur autorisee par cle ed25519 (opsadmin), depuis la VM d admin (172.18.0.1)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ w0=$(docker exec wazuh bash -c "wc -l < /var/ossec/logs/alerts/alerts.json")
+jihad-grfics@vm-grfics:~/grfics-blueteam$ ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 -p 2222 opsadmin@127.0.0.1 "whoami; hostname" 2>/dev/null
+opsadmin
+router
+jihad-grfics@vm-grfics:~/grfics-blueteam$ sleep 6
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo ">>> Wazuh (regles locales, nouvelles alertes) :"
+>>> Wazuh (regles locales, nouvelles alertes) :
+jihad-grfics@vm-grfics:~/grfics-blueteam$ docker exec wazuh bash -c "tail -n +$((w0+1)) /var/ossec/logs/alerts/alerts.json" | jq -r "select(.rule.id|test(\"^1001\")) | \"    \(.timestamp[11:19])  regle \(.rule.id)  niveau \(.rule.level)  \(.rule.description)\""
+    10:35:30  regle 100103  niveau 5  SSH: admin login from authorized admin VM (user opsadmin)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo "(regle 100103 = niveau 5 : la cle autorisee depuis la VM d admin rend 100101 benin)"
+(regle 100103 = niveau 5 : la cle autorisee depuis la VM d admin rend 100101 benin)

@@ -1,0 +1,19 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # Rejeu hors ligne de la capture normale (10 min) : AVANT reglage (regles integrees seules)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ tests/replay_suricata.sh pcaps/phaseF_eth2.pcap avant
+Successfully copied 812kB (transferred 814kB) to router:/tmp/replay.pcap
+== Rejeu 'avant' de phaseF_eth2.pcap : 614 alerte(s)
+    600 1:2250008:2  SURICATA Modbus Data mismatch  (192.168.95.2 -> 192.168.90.107:47540)
+      9 1:1111012:1  SCADA_IDS: Modbus TCP - Incorrect Packet Length, Possible DOS Attack  (192.168.95.2 -> 192.168.90.107:47540)
+      5 1:1111012:1  SCADA_IDS: Modbus TCP - Incorrect Packet Length, Possible DOS Attack  (192.168.90.107 -> 192.168.95.2:502)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ # APRES reglage : + custom.rules (G1-G7) + threshold.config
+jihad-grfics@vm-grfics:~/grfics-blueteam$ tests/replay_suricata.sh pcaps/phaseF_eth2.pcap apres
+Successfully copied 812kB (transferred 814kB) to router:/tmp/replay.pcap
+Successfully copied 2.95kB (transferred 4.61kB) to router:/tmp/rules_apres/custom.rules
+== Rejeu 'apres' de phaseF_eth2.pcap : 5 alerte(s)
+      5 1:1111012:1  SCADA_IDS: Modbus TCP - Incorrect Packet Length, Possible DOS Attack  (192.168.90.107 -> 192.168.95.2:502)
+jihad-grfics@vm-grfics:~/grfics-blueteam$ cat suricata/threshold.config | grep -v "^#"
+
+suppress gen_id 1, sig_id 2250008, track by_either, ip 192.168.90.107
+
+suppress gen_id 1, sig_id 1111012, track by_src, ip 192.168.90.107
+suppress gen_id 1, sig_id 1111012, track by_dst, ip 192.168.90.107

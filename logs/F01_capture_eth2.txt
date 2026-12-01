@@ -1,0 +1,40 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ capinfos pcaps/phaseF_eth2.pcap | grep -E "File name|packets|duration|First|Last|rate"
+File name:           pcaps/phaseF_eth2.pcap
+Number of packets:   4,349
+Capture duration:    598.470416 seconds
+First packet time:   2026-12-01 09:50:48.358368
+Last packet time:    2026-12-01 10:00:46.828784
+Data byte rate:      1,240 bytes/s
+Data bit rate:       9,924 bits/s
+Average packet rate: 7 packets/s
+                     Number of packets = 4349
+jihad-grfics@vm-grfics:~/grfics-blueteam$ tshark -r pcaps/phaseF_eth2.pcap -qz conv,ip 2>/dev/null | sed -n "1,4p;6,20p"
+================================================================================
+IPv4 Conversations
+Filter:<No Filter>
+                                               |       <-      | |       ->      | |     Total     |    Relative    |   Duration   |
+192.168.90.107       <-> 192.168.95.2             900 79 kB        1799 129 kB       2699 209 kB        0.000000000       598.0974
+192.168.90.200       <-> 192.168.90.20            715 50 kB         692 453 kB       1407 503 kB        0.029184000       598.1471
+192.168.95.5         <-> 192.168.90.20             49 5,884 bytes      74 16 kB         123 22 kB         0.199197000       585.0130
+192.168.90.107       <-> 192.168.90.200             0 0 bytes         8 728 bytes       8 728 bytes   294.669935000        12.0053
+192.168.131.1        <-> 224.0.0.22                 0 0 bytes         5 300 bytes       5 300 bytes   581.486875000         0.4708
+192.168.131.1        <-> 224.0.0.252                0 0 bytes         2 150 bytes       2 150 bytes   581.508732000         0.4178
+================================================================================
+jihad-grfics@vm-grfics:~/grfics-blueteam$ tshark -r pcaps/phaseF_eth2.pcap -qz io,phs 2>/dev/null | grep -vE "^=|^$"
+Protocol Hierarchy Statistics
+Filter: 
+eth                                      frames:4349 bytes:742455
+  ip                                     frames:4244 bytes:735935
+    tcp                                  frames:4205 bytes:732597
+      mbtcp                              frames:1800 bytes:149700
+        modbus                           frames:1800 bytes:149700
+      data                               frames:750 bytes:473627
+    udp                                  frames:34 bytes:3038
+      dns                                frames:32 bytes:2888
+      llmnr                              frames:2 bytes:150
+    igmp                                 frames:5 bytes:300
+  arp                                    frames:98 bytes:5880
+  ipv6                                   frames:7 bytes:640
+    icmpv6                               frames:5 bytes:450
+    udp                                  frames:2 bytes:190
+      llmnr                              frames:2 bytes:190

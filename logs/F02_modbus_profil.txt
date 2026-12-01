@@ -1,0 +1,23 @@
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo "# Requetes Modbus vues par Suricata (eth2) : source, destination, code fonction, adresse, nombre"
+# Requetes Modbus vues par Suricata (eth2) : source, destination, code fonction, adresse, nombre
+jihad-grfics@vm-grfics:~/grfics-blueteam$ tshark -r pcaps/phaseF_eth2.pcap -Y "modbus && tcp.dstport==502" -T fields -e ip.src -e ip.dst -e modbus.func_code -e modbus.reference_num 2>/dev/null | sort | uniq -c
+    300 192.168.90.107	192.168.95.2	1	0
+    300 192.168.90.107	192.168.95.2	3	10
+    300 192.168.90.107	192.168.95.2	4	100
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo "# Ecritures (FC 5/6/15/16), diagnostics (FC 8), exceptions (FC>=128) :"
+# Ecritures (FC 5/6/15/16), diagnostics (FC 8), exceptions (FC>=128) :
+jihad-grfics@vm-grfics:~/grfics-blueteam$ tshark -r pcaps/phaseF_eth2.pcap -Y "modbus.func_code in {5 6 8 15 16} || modbus.func_code >= 128" 2>/dev/null | wc -l
+0
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo "# Debit HMI -> PLC (requetes/s sur 598 s) :"
+# Debit HMI -> PLC (requetes/s sur 598 s) :
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo "scale=2; $(tshark -r pcaps/phaseF_eth2.pcap -Y "modbus && tcp.dstport==502" 2>/dev/null | wc -l) / 598" | bc
+1.50
+jihad-grfics@vm-grfics:~/grfics-blueteam$ echo "# Sources DNS vers le routeur (chemin de sortie F-NET-3) :"
+# Sources DNS vers le routeur (chemin de sortie F-NET-3) :
+jihad-grfics@vm-grfics:~/grfics-blueteam$ tshark -r pcaps/phaseF_eth2.pcap -Y "dns.flags.response==0" -T fields -e ip.src -e dns.qry.name 2>/dev/null | sort | uniq -c | sort -rn | head -6
+     12 192.168.90.20	cti.wazuh.com.localdomain
+     12 192.168.90.20	cti.wazuh.com
+      4 192.168.90.107	javamelody.org.localdomain
+      4 192.168.90.107	javamelody.org
+      2 	DESKTOP-U1RA98T
+      2 192.168.131.1	DESKTOP-U1RA98T
