@@ -1,0 +1,5 @@
+# /etc/firewall/config.json: persistent rules (summary)
+ACCEPT tcp  192.168.90.107  -> 192.168.95.2   502   M1 - HMI -> PLC Modbus
+ACCEPT tcp  192.168.95.0/24 -> 192.168.90.20  1514  Wazuh agents, ICS zone (EWS)
+ACCEPT tcp  192.168.95.0/24 -> 192.168.90.20  1515  Wazuh agent enrolment
+DROP   all  192.168.95.0/24 -> 0.0.0.0/0      -     F-FW-2 - default-allow ICS

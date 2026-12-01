@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920">
+  <title>Network and flow matrix</title><style>
+    text { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #0F172A; }
+    .h1 { font-size: 28px; font-weight: 700; } .sub { font-size: 17px; fill: #475569; }
+    .zl { font-size: 15px; font-weight: 700; letter-spacing: 1.2px; } .zs { font-size: 15px; fill: #475569; }
+    .ct { font-size: 19px; font-weight: 700; } .cs { font-size: 15px; fill: #475569; }
+    .lbl { font-size: 15px; font-weight: 600; } .key { font-size: 15px; fill: #1E293B; }
+    .num { font-size: 15px; font-weight: 700; fill: #FFFFFF; } .m { text-anchor: middle; } .e { text-anchor: end; }
+  </style>
+  <defs><marker id="aGr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16A34A"/></marker><marker id="aPur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker></defs>
+  <rect width="1600" height="920" fill="#FFFFFF"/>
+  <text x="40" y="56" class="h1">Network and flow matrix after phase H</text>
+  <text x="40" y="86" class="sub">Three flows cross the router. Everything else between the zones is dropped and logged.</text>
+  <rect x="40" y="110" width="520" height="440" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="142" class="zl" style="fill:#1D4ED8">DMZ · SUPERVISION</text><text x="64" y="162" class="zs">192.168.90.0/24</text>
+  <rect x="1040" y="110" width="520" height="440" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="1536" y="142" class="zl e" style="fill:#B45309">ICS · PROCESS</text><text x="1536" y="162" class="zs e">192.168.95.0/24</text>
+  <rect x="70" y="180" width="460" height="84" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><text x="300" y="210" class="ct m">HMI ScadaLTS</text><text x="300" y="233" class="cs m">192.168.90.107</text><text x="300" y="252" class="cs m">polls the PLC at 1.5 req/s</text>
+  <rect x="70" y="276" width="460" height="84" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><text x="300" y="306" class="ct m">Wazuh SIEM 4.14.7</text><text x="300" y="329" class="cs m">192.168.90.20</text><text x="300" y="348" class="cs m">manager · indexer · dashboard</text>
+  <rect x="70" y="372" width="460" height="64" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><text x="300" y="402" class="ct m">Kali (test host)</text><text x="300" y="425" class="cs m">192.168.90.6</text>
+  <rect x="70" y="448" width="460" height="64" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/><text x="300" y="478" class="ct m">Caldera (not used)</text><text x="300" y="501" class="cs m">192.168.90.250</text>
+  <rect x="1070" y="180" width="460" height="84" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><text x="1300" y="210" class="ct m">PLC OpenPLC</text><text x="1300" y="233" class="cs m">192.168.95.2</text><text x="1300" y="252" class="cs m">Modbus/TCP 502</text>
+  <rect x="1070" y="276" width="460" height="84" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><text x="1300" y="306" class="ct m">Engineering workstation (EWS)</text><text x="1300" y="329" class="cs m">192.168.95.5</text><text x="1300" y="348" class="cs m">Wazuh agent</text>
+  <rect x="1070" y="372" width="460" height="64" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><text x="1300" y="402" class="ct m">Process simulation</text><text x="1300" y="425" class="cs m">192.168.95.45</text>
+  <rect x="1070" y="448" width="460" height="64" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/><text x="1300" y="478" class="ct m">6 field devices</text><text x="1300" y="501" class="cs m">192.168.95.10 to .15 · not seen by Suricata</text>
+  <line x1="534" y1="222" x2="1066" y2="222" stroke="#16A34A" stroke-width="3" marker-end="url(#aGr)"/>
+  <line x1="1066" y1="318" x2="534" y2="318" stroke="#7C3AED" stroke-width="3.5" stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#aPur)"/>
+  <rect x="620" y="170" width="360" height="360" rx="16" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+  <text x="800" y="202" class="ct m">Router / firewall</text><text x="800" y="224" class="cs m">.90.200 | .95.200 · Debian 12</text>
+  <rect x="640" y="246" width="320" height="56" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/><text x="800" y="271" class="ct m" style="font-size:17px">iptables</text><text x="800" y="292" class="cs m">FORWARD policy DROP + 3 flows</text>
+  <rect x="640" y="314" width="320" height="56" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/><text x="800" y="339" class="ct m" style="font-size:17px">Suricata IDS</text><text x="800" y="360" class="cs m">eth2 · rules G1 to G7</text>
+  <rect x="640" y="382" width="320" height="56" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/><text x="800" y="407" class="ct m" style="font-size:17px">dnsmasq</text><text x="800" y="428" class="cs m">no-resolv, no Internet relay</text>
+  <rect x="640" y="450" width="320" height="56" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/><text x="800" y="475" class="ct m" style="font-size:17px">SSH, hardened</text><text x="800" y="496" class="cs m">127.0.0.1:2222, keys only</text>
+  <circle cx="575" cy="222" r="14" fill="#16A34A"/><text x="575" y="227" class="num m">1</text><circle cx="1025" cy="222" r="14" fill="#16A34A"/><text x="1025" y="227" class="num m">1</text><circle cx="1025" cy="318" r="14" fill="#7C3AED"/><text x="1025" y="323" class="num m">2</text><circle cx="575" cy="318" r="14" fill="#7C3AED"/><text x="575" y="323" class="num m">2</text>
+  <line x1="534" y1="404" x2="562" y2="404" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="9 7"/>
+  <g stroke="#DC2626" stroke-width="5" stroke-linecap="round"><line x1="566" y1="392" x2="590" y2="416"/><line x1="590" y1="392" x2="566" y2="416"/></g>
+  <text x="300" y="400" class="lbl e" style="fill:#B91C1C" transform="translate(0,0)"></text>
+  <text x="560" y="438" class="lbl m" style="fill:#B91C1C;font-size:13px">dropped</text>
+  <rect x="40" y="590" width="1520" height="84" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="800" y="626" class="ct m">Docker admin bridge 172.18.0.0/16 · ICC disabled</text>
+  <text x="800" y="652" class="cs m">It used to link every container, Kali included, to the PLC without passing the router or Suricata (F-NET-2).</text>
+  <rect x="40" y="710" width="740" height="180" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="64" y="742" class="zl" style="fill:#334155">ALLOWED FLOWS</text>
+  <circle cx="76" cy="773" r="14" fill="#16A34A"/><text x="76" y="778" class="num m">1</text><text x="100" y="778" class="key">HMI → PLC 502/tcp: the only Modbus flow of the baseline</text>
+  <circle cx="76" cy="807" r="14" fill="#7C3AED"/><text x="76" y="812" class="num m">2</text><text x="100" y="812" class="key">ICS zone → Wazuh 1514/1515: agent logs and enrolment</text>
+  <g stroke="#DC2626" stroke-width="4" stroke-linecap="round"><line x1="68" y1="833" x2="84" y2="849"/><line x1="84" y1="833" x2="68" y2="849"/></g>
+  <text x="100" y="846" class="key">Everything else: DROP + log (Wazuh rule 100221)</text>
+  <rect x="820" y="710" width="740" height="180" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="844" y="742" class="zl" style="fill:#334155">LEGEND</text>
+  <line x1="844" y1="772" x2="904" y2="772" stroke="#16A34A" stroke-width="3"/><text x="916" y="777" class="key">Allowed Modbus flow</text>
+  <line x1="844" y1="806" x2="904" y2="806" stroke="#7C3AED" stroke-width="3.5" stroke-dasharray="2 7" stroke-linecap="round"/><text x="916" y="811" class="key">Log path</text>
+  <line x1="844" y1="840" x2="904" y2="840" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="9 7"/><text x="916" y="845" class="key">Blocked path</text>
+  <rect x="1180" y="758" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><text x="1214" y="776" class="key">DMZ host</text>
+  <rect x="1180" y="792" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><text x="1214" y="810" class="key">ICS host</text>
+  <rect x="1180" y="826" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><text x="1214" y="844" class="key">SIEM / agent</text>
+</svg>

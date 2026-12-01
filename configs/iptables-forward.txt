@@ -1,0 +1,10 @@
+# router FORWARD chain after phase H (iptables -S FORWARD)
+-P FORWARD DROP
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -s 192.168.90.107/32 -d 192.168.95.2/32 -p tcp -m tcp --dport 502 -j ACCEPT
+-A FORWARD -s 192.168.95.0/24 -d 192.168.90.20/32 -p tcp -m tcp --dport 1514 -j ACCEPT
+-A FORWARD -s 192.168.95.0/24 -d 192.168.90.20/32 -p tcp -m tcp --dport 1515 -j ACCEPT
+-A FORWARD -s 192.168.95.0/24 -j LOGDROP
+-A FORWARD -s 192.168.95.0/24 -j ACCEPT   # hard-coded default-allow (F-FW-2), now unreachable
+-A FORWARD -j LOGDROP
