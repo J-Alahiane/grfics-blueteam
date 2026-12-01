@@ -370,7 +370,7 @@ function table(s, head, rows, x, y, w, colW, size = 9.5) {
   card(s, 0.45, 0.95, 9.1, 3.3);
   s.addText('Merci pour votre attention', { x: 0.7, y: 1.35, w: 8.6, h: 1.4, fontFace: HEAD, fontSize: 46, bold: true, color: C.white, align: 'center', valign: 'middle', margin: 0 });
   s.addText('Des questions ?', { x: 0.7, y: 2.85, w: 8.6, h: 0.5, fontFace: BODY, italic: true, fontSize: 18, color: C.blue, align: 'center', margin: 0 });
-  s.addText('github.com/Drag990/grfics-blueteam', { x: 0.7, y: 3.5, w: 8.6, h: 0.35, fontFace: MONO, fontSize: 12, color: C.ice, align: 'center', margin: 0 });
+  s.addText('github.com/J-Alahiane/grfics-blueteam', { x: 0.7, y: 3.5, w: 8.6, h: 0.35, fontFace: MONO, fontSize: 12, color: C.ice, align: 'center', margin: 0 });
   s.addText('Projet 2A  ·  Blue Team sous GRFICSv3  ·  ENSA Kénitra', { x: 0.45, y: 5.28, w: 5, h: 0.22, fontFace: BODY, fontSize: 8, color: C.ice, margin: 0 });
   s.addImage({ path: path.join(ASSET, 'ensak-white.png'), x: 8.72, y: 5.2, w: 0.88, h: 0.88 * (594 / 1600) });
 }
