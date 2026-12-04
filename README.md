@@ -4,6 +4,8 @@ A Blue Team project on a simulated chemical plant (GRFICSv3, Tennessee-Eastman p
 
 ![From attack to analyst: attack, block, detect, forward, classify, analyst](docs/diagrams/detection-pipeline.png)
 
+<sub>Icons in the diagrams are from Simple Icons. Logos are trademarks of their owners.</sub>
+
 ## How it works
 
 1. **Measure.** A 30-minute baseline shows one legitimate Modbus flow across the boundary: the HMI reading the PLC at 1.5 requests per second, with function codes 1, 3 and 4.
