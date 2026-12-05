@@ -1,6 +1,6 @@
 jihad-grfics@vm-grfics:~/grfics-blueteam$ # T4 - Lecture Modbus depuis Kali (192.168.90.6), source non autorisee
 jihad-grfics@vm-grfics:~/grfics-blueteam$ tests/run_test.sh kali python3 /root/modbus_tests.py read
->>> [10:08:17] kali : python3 /root/modbus_tests.py read
+>>> [10:08:17] kali : python3 /root/modbus_tests.py read.
     [10:08:17] connecte a 192.168.95.2:502, test 'read'
       FC3 reg.10-13 = [0, 0, 65535, 65535]
 >>> Suricata (routeur, fast.log) :
